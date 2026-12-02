@@ -36,7 +36,7 @@ This is the single source of truth for every public-facing factual claim on `htt
 
 ### Phone
 
-- **Public phone number:** **None.** A Twilio line is being provisioned; until it lands, no phone number is shown anywhere — no header link, no footer link, no contact page row, no JSON-LD `telephone`, no `tel:` anchors.
+- **Public phone number:** **(972) 235-2616** (confirmed by owner, 2026-09-03). Surfaced in the header, on the contact page as the Response line row, and as JSON-LD `telephone`. This is the business line, not a personal mobile.
 - **Placeholder scrubbed:** `(214) 555-0142` was a design-direction placeholder. Every instance removed in this round.
 
 ### Email
@@ -150,7 +150,7 @@ The site must surface both modes. Adjuster-direct is the marketing emphasis; the
 ### Still pending (light follow-ups, not blocking Round 2 edit)
 
 - **Specific IICRC cert numbers / types.** Owner will send when available; entering them in `lib/schema.ts` `hasCredential` is a one-line update.
-- **Twilio phone number.** Pending provisioning; when it lands, populate `site.contact.responseLineLabel/Tel` and the header phone block.
+- ~~Twilio phone number~~ **Done 2026-09-03** — `site.contact.responseLineLabel/Tel` populated and the header phone block restored.
 
 ---
 

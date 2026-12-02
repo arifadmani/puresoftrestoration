@@ -68,11 +68,17 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-[22px]">
-          {/*
-            Per CANONICAL_FACTS Round 1 #5: no public phone number is published
-            until the Twilio line is provisioned. When it is, restore a phone
-            link block here pulled from site.contact.responseLineLabel/Tel.
-          */}
+          {site.contact.responseLineTel ? (
+            <a
+              href={`tel:${site.contact.responseLineTel}`}
+              className="hidden lg:inline-block text-[13px] tracking-[0.02em] transition-colors"
+              style={{ color: "var(--color-ink-2)" }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--color-ox)")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--color-ink-2)")}
+            >
+              {site.contact.responseLineLabel}
+            </a>
+          ) : null}
           <Link href="/contact" className="btn btn--primary">
             Contact <span className="arr">→</span>
           </Link>

@@ -9,7 +9,7 @@
  */
 
 type ContactBlock = {
-  /** Public phone number — currently null pending Twilio provisioning. */
+  /** Public phone number. */
   responseLineLabel: string | null;
   responseLineTel: string | null;
   /** Only public email; backs mailto: links, JSON-LD email, intake notifications. */
@@ -44,8 +44,8 @@ export const site = {
   /** Allowable shorthand for the experience claim. */
   experienceYears: "20+",
   contact: {
-    responseLineLabel: null,
-    responseLineTel: null,
+    responseLineLabel: "(972) 235-2616",
+    responseLineTel: "+19722352616",
     responseEmail: "admin@puresoftrestoration.com",
     intakeEmail: "admin@puresoftrestoration.com",
     adminEmail: "admin@puresoftrestoration.com",

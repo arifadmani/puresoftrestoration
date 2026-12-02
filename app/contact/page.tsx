@@ -37,6 +37,15 @@ export default function ContactPage() {
               Direct lines.
             </h2>
             <div className="contact__methods">
+              {site.contact.responseLineTel ? (
+                <div className="contact__method">
+                  <span className="lbl">Response line</span>
+                  <a className="val" href={`tel:${site.contact.responseLineTel}`}>
+                    Call us
+                    <small>{site.contact.responseLineLabel}</small>
+                  </a>
+                </div>
+              ) : null}
               <div className="contact__method">
                 <span className="lbl">Email</span>
                 <a className="val" href={`mailto:${site.contact.responseEmail}`}>

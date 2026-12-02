@@ -15,6 +15,9 @@ export function localBusinessSchema() {
     description: site.description,
     url: site.url,
     email: site.contact.responseEmail,
+    ...(site.contact.responseLineTel
+      ? { telephone: site.contact.responseLineTel }
+      : {}),
     /** Per Round 1 #8 — DBA began operating in 2025. */
     foundingDate: String(site.foundedYear),
     areaServed: site.serviceArea.map((county) => ({
