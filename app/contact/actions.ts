@@ -68,16 +68,18 @@ export async function submitIntake(
     hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     null;
 
-  // Turnstile verification only enforced if a server-side secret is configured.
+  // Turnstile is advisory: a failed or missing token (slow invisible challenge,
+  // iOS quirks, content blockers) must never cost a real lead. The honeypot
+  // above stops basic bots; anything that fails Turnstile is saved and emailed
+  // with a spam warning instead of rejected. (2026-12-01: owner's iPhone failed.)
+  let botCheck = "not-configured";
   if (process.env.TURNSTILE_SECRET_KEY) {
     const verify = await verifyTurnstile(turnstileToken, remoteIp);
-    if (!verify.ok) {
-      return {
-        ok: false,
-        formError:
-          "We couldn't verify the bot-protection challenge. Please refresh and try again, or call the response line.",
-      };
-    }
+    botCheck = verify.ok ? "passed" : `failed:${(verify.errors ?? []).join(",")}`;
+    if (!verify.ok) console.warn("[intake] turnstile failed, keeping lead", verify.errors);
+  }
+  if (botCheck.startsWith("failed")) {
+    fields.notes = `[Bot check failed - may be spam]\n${fields.notes}`;
   }
 
   // Attempt the email notification, then durably record the lead regardless of
@@ -102,6 +104,7 @@ export async function submitIntake(
     userAgent,
     emailStatus,
     messageId,
+    botCheck,
   });
 
   if (emailStatus === "failed") {

@@ -29,6 +29,8 @@ type LeadMeta = {
   userAgent?: string | null;
   emailStatus: "sent" | "failed";
   messageId?: string;
+  /** "passed", "not-configured", or "failed:<codes>". Failed leads are kept, never dropped. */
+  botCheck?: string;
 };
 
 /**

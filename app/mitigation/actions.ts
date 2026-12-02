@@ -63,15 +63,13 @@ export async function submitPickup(
     hdrs.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     null;
 
+  // Advisory only: never drop a lead over a failed bot check (see contact/actions.ts).
+  let botCheck = "not-configured";
   if (process.env.TURNSTILE_SECRET_KEY) {
     const token = String(formData.get("cf-turnstile-response") ?? "");
     const verify = await verifyTurnstile(token, remoteIp);
-    if (!verify.ok) {
-      return {
-        ok: false,
-        formError: "We couldn't verify the bot check. Refresh and try again, or just call or text us.",
-      };
-    }
+    botCheck = verify.ok ? "passed" : `failed:${(verify.errors ?? []).join(",")}`;
+    if (!verify.ok) console.warn("[pickup] turnstile failed, keeping lead", verify.errors);
   }
 
   const fields = {
@@ -82,7 +80,7 @@ export async function submitPickup(
     lossType: "Pickup request",
     carrierAndClaim: "",
     lossAddress: f.jobAddress,
-    notes: `Company: ${f.company}${f.src ? `\nSource: ${f.src}` : ""}`,
+    notes: `${botCheck.startsWith("failed") ? "[Bot check failed - may be spam]\n" : ""}Company: ${f.company}${f.src ? `\nSource: ${f.src}` : ""}`,
   };
 
   let emailStatus: "sent" | "failed" = "sent";
@@ -100,6 +98,7 @@ export async function submitPickup(
     userAgent: hdrs.get("user-agent"),
     emailStatus,
     messageId,
+    botCheck,
   });
 
   // The lead is on disk either way; the crew doesn't need to see an SES hiccup.
