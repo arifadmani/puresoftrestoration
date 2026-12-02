@@ -12,30 +12,26 @@ const cols = [
   {
     h: "Capabilities",
     links: [
-      { label: "What we restore", href: "/#restore" },
-      { label: "Process", href: "/#process" },
-      { label: "Soft contents", href: "/soft-contents-restoration" },
+      { label: "What we restore", href: "/soft-contents-restoration" },
       { label: "Smoke & fire", href: "/fire-smoke-odor-restoration" },
       { label: "Water & mold", href: "/water-mold-textile-recovery" },
-      { label: "CAT response", href: "/cat-emergency-response" },
+      { label: "Large losses", href: "/cat-emergency-response" },
     ],
   },
   {
     h: "For Partners",
     links: [
-      { label: "Adjusters", href: "/insurance-professionals" },
-      { label: "Carriers", href: "/insurance-professionals" },
+      { label: "Adjusters & carriers", href: "/insurance-professionals" },
       { label: "Mitigation & restoration firms", href: "/mitigation" },
       { label: "Homeowners", href: "/homeowners" },
       { label: "Service areas", href: "/service-areas" },
-      { label: "Property managers", href: "/insurance-professionals" },
     ],
   },
   {
     h: "Contact",
     links: [
-      { label: "Email response team", href: `mailto:${site.contact.responseEmail}` },
-      { label: "Submit a loss", href: "/contact" },
+      { label: "Email us", href: `mailto:${site.contact.responseEmail}` },
+      { label: "Send a job", href: "/contact" },
       { label: "About", href: "/about" },
     ],
   },
@@ -79,7 +75,7 @@ export function Footer() {
                 lineHeight: 1.6,
               }}
             >
-              North Texas textile and soft-contents restoration. {site.experienceYears} years of textile and soft-contents expertise behind the brand.
+              Textile restoration for water and fire losses across Dallas-Fort Worth and North Texas.
             </p>
           </div>
 

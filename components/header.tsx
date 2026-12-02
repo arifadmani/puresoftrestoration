@@ -7,9 +7,9 @@ import { site } from "@/lib/site";
 
 const nav = [
   { href: "/mitigation", label: "Mitigation Firms" },
-  { href: "/#restore", label: "What We Restore" },
+  { href: "/soft-contents-restoration", label: "What We Restore" },
   { href: "/insurance-professionals", label: "For Adjusters" },
-  { href: "/cat-emergency-response", label: "CAT Response" },
+  { href: "/cat-emergency-response", label: "Large Losses" },
 ];
 
 export function Header() {

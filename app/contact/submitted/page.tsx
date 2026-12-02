@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata = buildMetadata({
   title: "Submission received",
   description:
-    "Your intake submission has been received. Our response team will reach out within one business hour.",
+    "Your request has been received. We will be in touch shortly.",
   path: "/contact/submitted",
 });
 
@@ -20,8 +20,8 @@ export default function SubmittedPage() {
           Thank you. We&apos;re on it.
         </h1>
         <p className="body-copy" style={{ marginTop: "28px", marginInline: "auto", fontSize: "17px" }}>
-          A member of our team will reach out by email. We are available 24
-          hours for rush textile intake.
+          We&apos;ll call, text or email you shortly. Need us now? Call{" "}
+          {site.contact.responseLineLabel}.
         </p>
 
         <div

@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useId, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { submitIntake, type IntakeResult } from "@/app/contact/actions";
+import { site } from "@/lib/site";
 
 type Tone = "paper" | "ink";
 
@@ -76,7 +77,7 @@ function SubmitButton({ tone }: { tone: Tone }) {
       disabled={pending}
       aria-busy={pending}
     >
-      {pending ? "Sending…" : "Send to response team"}{" "}
+      {pending ? "Sending…" : "Send"}{" "}
       <span className="arr">→</span>
     </button>
   );
@@ -400,7 +401,7 @@ export function IntakeForm({
               }}
             >
               Couldn&apos;t load the bot-protection challenge. You can still
-              submit — or call the response line directly.
+              submit, or call us directly.
             </p>
           ) : null}
         </div>
@@ -412,8 +413,7 @@ export function IntakeForm({
         className="small"
         style={{ ...(smallStyle ?? {}), textAlign: "center", marginTop: "14px" }}
       >
-        Typical response within 30 minutes during business hours. For active
-        losses, call the response line.
+        We&apos;ll reply by phone or email. For an active loss, call {site.contact.responseLineLabel}.
       </p>
     </form>
   );

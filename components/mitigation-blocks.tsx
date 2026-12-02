@@ -51,9 +51,8 @@ export const BENEFITS = [
 export function BenefitGrid() {
   return (
     <div className="mgrid">
-      {BENEFITS.map((b, i) => (
+      {BENEFITS.map((b) => (
         <div key={b.h} className="mgrid__item">
-          <span className="mgrid__n">{String(i + 1).padStart(2, "0")}</span>
           <h3>{b.h}</h3>
           <p>{b.p}</p>
         </div>

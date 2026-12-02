@@ -113,7 +113,7 @@ export const site = {
    */
   availability: {
     intakeWindow: "Available 24 hours for rush textile intake",
-    rushTurnaround: "24-hour turnaround on rush orders",
+    rushTurnaround: "24–48 hour rush, from receipt to cleaned",
   },
   serviceAreaHeadline:
     "Serving North Texas — DFW metroplex and the broader region, typically within a two-hour radius. Recent work spans Dallas, Fort Worth, Plano, Frisco, McKinney, Denton, Arlington, Tyler, Waco, Sherman, Wichita Falls, and beyond.",

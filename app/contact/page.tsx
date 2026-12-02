@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export const metadata = buildMetadata({
   title: "Contact",
   description:
-    "Reach Pure Soft Restoration by email or by submitting a loss. We are available 24 hours for rush textile intake from contents companies, adjusters, carriers, and contractors across North Texas.",
+    "Call, text or email Pure Soft Restoration, or send the details of a water or fire loss with textiles. Serving Dallas-Fort Worth and North Texas.",
   path: "/contact",
 });
 
@@ -15,58 +15,53 @@ export default function ContactPage() {
   return (
     <>
       <section className="phero shell">
-        <div className="phero__grid">
-          <div>
-            <p className="eyebrow">Contact</p>
-            <h1 className="display phero__display" style={{ marginTop: "20px" }}>
-              Reach the response<br />team <em>directly.</em>
-            </h1>
-          </div>
-          <p className="lede">
-            Submit a loss below, or email us directly. We are available 24 hours
-            for rush textile intake from contents companies, adjusters, carriers
-            and contractors across North Texas.
-          </p>
-        </div>
+        <p className="eyebrow">Contact</p>
+        <h1 className="display phero__display" style={{ marginTop: "18px" }}>
+          Get in touch.
+        </h1>
+        <p className="lede" style={{ marginTop: "22px", maxWidth: "60ch" }}>
+          Call, text or email us, or send the details of the job below.
+        </p>
       </section>
 
-      <section className="section shell reveal" style={{ paddingTop: "80px" }}>
+      <section className="section shell reveal" style={{ paddingTop: "40px" }}>
         <div className="contact__grid">
           <div>
-            <h2 className="display" style={{ fontSize: "clamp(28px,3.4vw,42px)" }}>
-              Direct lines.
-            </h2>
             <div className="contact__methods">
               {site.contact.responseLineTel ? (
                 <div className="contact__method">
-                  <span className="lbl">Response line</span>
+                  <span className="lbl">Main line</span>
                   <a className="val" href={`tel:${site.contact.responseLineTel}`}>
-                    Call us
-                    <small>{site.contact.responseLineLabel}</small>
+                    {site.contact.responseLineLabel}
+                  </a>
+                </div>
+              ) : null}
+              {site.contact.crewLineTel ? (
+                <div className="contact__method">
+                  <span className="lbl">Call or text (pickups)</span>
+                  <a className="val" href={`tel:${site.contact.crewLineTel}`}>
+                    {site.contact.crewLineLabel}
                   </a>
                 </div>
               ) : null}
               <div className="contact__method">
                 <span className="lbl">Email</span>
                 <a className="val" href={`mailto:${site.contact.responseEmail}`}>
-                  Email us
-                  <small>{site.contact.responseEmail}</small>
+                  {site.contact.responseEmail}
                 </a>
+              </div>
+              <div className="contact__method">
+                <span className="lbl">Drop-off</span>
+                <span className="val">
+                  Any of our four DFW locations
+                  <small>Monday to Friday, 7am to 6pm</small>
+                </span>
               </div>
               <div className="contact__method">
                 <span className="lbl">Service area</span>
                 <span className="val">
-                  North Texas
-                  <small>
-                    Counties served: {site.serviceArea.join(" · ")}
-                  </small>
-                </span>
-              </div>
-              <div className="contact__method">
-                <span className="lbl">Availability</span>
-                <span className="val">
-                  24 hours
-                  <small>{site.availability.rushTurnaround}</small>
+                  Dallas-Fort Worth and North Texas
+                  <small>{site.serviceArea.join(", ")} counties</small>
                 </span>
               </div>
             </div>
