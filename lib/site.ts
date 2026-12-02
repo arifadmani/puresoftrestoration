@@ -49,8 +49,8 @@ export const site = {
   contact: {
     responseLineLabel: "(972) 235-2616",
     responseLineTel: "+19722352616",
-    crewLineLabel: "(972) 310-7121",
-    crewLineTel: "+19723107121",
+    crewLineLabel: "(214) 364-0181",
+    crewLineTel: "+12143640181",
     responseEmail: "admin@puresoftrestoration.com",
     intakeEmail: "admin@puresoftrestoration.com",
     adminEmail: "admin@puresoftrestoration.com",

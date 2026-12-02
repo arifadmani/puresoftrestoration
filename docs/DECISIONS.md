@@ -485,7 +485,7 @@ A `.reveal` opacity-fade-in animation pattern hit the same root-cause failure tw
 - Header uses the redrawn bag-logo mark (public/brand/pure-soft-mark.svg) + royal-blue wordmark.
 - New pages: /mitigation (Call/Text + 4-field pickup form, ?src= tag for QR/flyer attribution), /homeowners, /service-areas, /service-areas/[city] x7.
 - Pickup form reuses the intake pipeline (SES notification + leads.jsonl), lossType "Pickup request".
-- crewLine (972) 310-7121 = number printed on the flyer; used only on mitigation/city pages. Pending owner confirmation.
+- crewLine (214) 364-0181 = Jamal's personal cell, owner-approved 2026-12-01 for flyer + mitigation/city pages. (Not his corporate line.)
 - 308 redirects for old-site paths Googlebot still requests (/blog, /portfolio, /testimonials, /wp).
 - Fire and water page titles retargeted to "smoke/water damaged clothing cleaning" searches.
 - Mobile fixes: header and footer no longer overflow at 375px (footer overflow pre-dated this branch).
