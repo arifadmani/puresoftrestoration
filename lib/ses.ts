@@ -44,20 +44,20 @@ function escapeHtml(s: string): string {
 
 function row(label: string, value: string): string {
   if (!value) return "";
-  return `<tr><td style="padding:6px 14px 6px 0;color:#6A6356;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-family:Hanken Grotesk,Arial,sans-serif;vertical-align:top;white-space:nowrap;">${escapeHtml(label)}</td><td style="padding:6px 0;color:#1A1813;font-size:14.5px;font-family:Hanken Grotesk,Arial,sans-serif;">${escapeHtml(value)}</td></tr>`;
+  return `<tr><td style="padding:6px 14px 6px 0;color:#5F6779;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-family:Hanken Grotesk,Arial,sans-serif;vertical-align:top;white-space:nowrap;">${escapeHtml(label)}</td><td style="padding:6px 0;color:#141A2B;font-size:14.5px;font-family:Hanken Grotesk,Arial,sans-serif;">${escapeHtml(value)}</td></tr>`;
 }
 
 export async function sendIntakeNotification(fields: IntakeFields): Promise<string> {
   const subjectLine = `[Pure Soft intake] ${fields.lossType || "New loss"} — ${fields.name || "unknown sender"}`;
 
   const html = `<!doctype html>
-<html><body style="margin:0;padding:0;background:#F6F2E9;font-family:Hanken Grotesk,Arial,sans-serif;color:#1A1813;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F6F2E9;">
+<html><body style="margin:0;padding:0;background:#EEF3FD;font-family:Hanken Grotesk,Arial,sans-serif;color:#141A2B;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#EEF3FD;">
     <tr><td align="center" style="padding:32px 16px;">
-      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#FBF8F1;border:1px solid #DAD1BF;">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border:1px solid #DDE3EE;">
         <tr><td style="padding:28px 32px 8px 32px;">
-          <div style="font-family:Newsreader,Georgia,serif;font-size:24px;letter-spacing:-0.01em;color:#1A1813;">Pure Soft Restoration</div>
-          <div style="font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#938B7B;font-weight:600;margin-top:4px;">New intake submission</div>
+          <div style="font-family:Newsreader,Georgia,serif;font-size:24px;letter-spacing:-0.01em;color:#141A2B;">Pure Soft Restoration</div>
+          <div style="font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#7C859A;font-weight:600;margin-top:4px;">New intake submission</div>
         </td></tr>
         <tr><td style="padding:8px 32px 28px 32px;">
           <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:8px;">
@@ -71,10 +71,10 @@ export async function sendIntakeNotification(fields: IntakeFields): Promise<stri
           </table>
           ${
             fields.notes
-              ? `<div style="margin-top:20px;padding:16px;background:#F6F2E9;border-left:2px solid #7A2E2E;"><div style="font-size:11.5px;letter-spacing:0.16em;text-transform:uppercase;color:#6A6356;font-weight:600;margin-bottom:8px;">Notes</div><div style="font-size:14.5px;color:#3C372E;line-height:1.6;white-space:pre-wrap;">${escapeHtml(fields.notes)}</div></div>`
+              ? `<div style="margin-top:20px;padding:16px;background:#EEF3FD;border-left:2px solid #1F4FC4;"><div style="font-size:11.5px;letter-spacing:0.16em;text-transform:uppercase;color:#5F6779;font-weight:600;margin-bottom:8px;">Notes</div><div style="font-size:14.5px;color:#3A4255;line-height:1.6;white-space:pre-wrap;">${escapeHtml(fields.notes)}</div></div>`
               : ""
           }
-          <div style="margin-top:24px;padding-top:18px;border-top:1px solid #DAD1BF;font-size:12px;color:#938B7B;letter-spacing:0.04em;">Submitted via puresoftrestoration.com</div>
+          <div style="margin-top:24px;padding-top:18px;border-top:1px solid #DDE3EE;font-size:12px;color:#7C859A;letter-spacing:0.04em;">Submitted via puresoftrestoration.com</div>
         </td></tr>
       </table>
     </td></tr>

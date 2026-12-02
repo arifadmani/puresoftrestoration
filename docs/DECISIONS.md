@@ -479,3 +479,13 @@ A `.reveal` opacity-fade-in animation pattern hit the same root-cause failure tw
 2. **Second failure (2026-05-28, mobile SPA navigation):** the same animation worked on full-page load but broke on internal Next.js Link clicks. The `<Reveal />` component lives in the root layout, which does not unmount on client-side navigation. With an empty `useEffect` dependency array the IntersectionObserver setup ran once and never again — so the next page's `.reveal` sections rendered with the `opacity: 0` default and stayed invisible until the user hit refresh. **Fix:** depend the `useEffect` on `usePathname()` from `next/navigation`. Initial-load runs the IntersectionObserver fade-in; every SPA-navigation re-run immediately marks every `.reveal` element `.in` (no entrance animation on internal nav, which would feel jarring anyway).
 
 **Generalised rule, recorded both for memory and code review:** any imperative DOM setup in a root-layout `useEffect` must depend on `usePathname()` (or be replaced by a per-page declarative pattern). Empty dependency arrays in root-level components are a SPA-navigation anti-pattern — same trap applies to scroll listeners, analytics page-view fires, theme injection, focus management, etc.
+
+## 2026-12-01: Flyer rebrand + mitigation-firm landing page (branch flyer-rebrand-mitigation, NOT deployed)
+- Palette moved from bone/oxblood to the printed flyer: white surfaces, ink #141A2B, royal blue #1F4FC4 accent, navy #16307A for dark bands/footer. Owner request ("make the website colors match this flyer").
+- Header uses the redrawn bag-logo mark (public/brand/pure-soft-mark.svg) + royal-blue wordmark.
+- New pages: /mitigation (Call/Text + 4-field pickup form, ?src= tag for QR/flyer attribution), /homeowners, /service-areas, /service-areas/[city] x7.
+- Pickup form reuses the intake pipeline (SES notification + leads.jsonl), lossType "Pickup request".
+- crewLine (972) 310-7121 = number printed on the flyer; used only on mitigation/city pages. Pending owner confirmation.
+- 308 redirects for old-site paths Googlebot still requests (/blog, /portfolio, /testimonials, /wp).
+- Fire and water page titles retargeted to "smoke/water damaged clothing cleaning" searches.
+- Mobile fixes: header and footer no longer overflow at 375px (footer overflow pre-dated this branch).

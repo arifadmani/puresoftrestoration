@@ -12,6 +12,9 @@ type ContactBlock = {
   /** Public phone number. */
   responseLineLabel: string | null;
   responseLineTel: string | null;
+  /** Call/text line for mitigation crews (printed on the 2026-12 flyer). */
+  crewLineLabel: string | null;
+  crewLineTel: string | null;
   /** Only public email; backs mailto: links, JSON-LD email, intake notifications. */
   responseEmail: string;
   /** Aliases for backward references; same address as responseEmail. */
@@ -46,6 +49,8 @@ export const site = {
   contact: {
     responseLineLabel: "(972) 235-2616",
     responseLineTel: "+19722352616",
+    crewLineLabel: "(972) 310-7121",
+    crewLineTel: "+19723107121",
     responseEmail: "admin@puresoftrestoration.com",
     intakeEmail: "admin@puresoftrestoration.com",
     adminEmail: "admin@puresoftrestoration.com",

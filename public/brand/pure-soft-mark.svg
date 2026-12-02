@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 88 330 186" width="330" height="186">
+  <title>Pure Soft Restoration</title>
+  <path fill="#1f4fc4" d="M246 102 C258 116 300 118 316 102 L356 113 C372 118 381 128 385 143 L404 220 L373 229 L357 168 L356 262 L205 262 L204 168 L188 229 L157 220 L176 143 C180 128 189 118 205 113 Z"/>
+  <path fill="none" stroke="#ffffff" stroke-width="3" d="M250 106 C264 121 298 122 312 106"/>
+  <g fill="#1f4fc4" transform="translate(40,58) scale(0.86)">
+    <path d="M318 214 C352 186 384 176 414 150 C430 136 436 118 432 104 C450 124 446 156 420 178 C392 202 354 210 318 214 Z" stroke="#fff" stroke-width="4" paint-order="stroke"/>
+    <path d="M340 236 C374 222 410 214 438 190 C452 178 458 164 457 152 C472 172 466 198 440 216 C412 234 374 238 340 236 Z" stroke="#fff" stroke-width="4" paint-order="stroke"/>
+    <circle cx="447" cy="122" r="6.5"/><circle cx="465" cy="140" r="4.5"/><circle cx="438" cy="92" r="4"/>
+  </g>
+</svg>

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
+import { cities } from "@/lib/cities";
 
 const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"] }[] = [
   { path: "/", priority: 1.0, changeFrequency: "monthly" },
@@ -10,6 +11,10 @@ const ROUTES: { path: string; priority: number; changeFrequency: MetadataRoute.S
   { path: "/cat-emergency-response", priority: 0.9, changeFrequency: "monthly" },
   { path: "/about", priority: 0.6, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/mitigation", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/homeowners", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/service-areas", priority: 0.6, changeFrequency: "monthly" },
+  ...cities.map((c) => ({ path: `/service-areas/${c.slug}`, priority: 0.7, changeFrequency: "monthly" as const })),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

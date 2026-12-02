@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 import { serviceSchema } from "@/lib/schema";
 
 export const metadata = buildMetadata({
-  title: "Fire & Smoke Odor Restoration",
+  title: "Smoke & Fire Damaged Clothing Cleaning (Dallas-Fort Worth)",
   description:
     "Fire, smoke and soot textile restoration in North Texas. Pure Soft Restoration accepts smoke-impacted soft contents from partner contents companies and adjusters for restoration and odor recovery, with 24-hour turnaround on rush orders.",
   path: "/fire-smoke-odor-restoration",

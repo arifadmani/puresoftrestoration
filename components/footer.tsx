@@ -25,7 +25,9 @@ const cols = [
     links: [
       { label: "Adjusters", href: "/insurance-professionals" },
       { label: "Carriers", href: "/insurance-professionals" },
-      { label: "Contractors", href: "/insurance-professionals" },
+      { label: "Mitigation & restoration firms", href: "/mitigation" },
+      { label: "Homeowners", href: "/homeowners" },
+      { label: "Service areas", href: "/service-areas" },
       { label: "Property managers", href: "/insurance-professionals" },
     ],
   },
@@ -43,20 +45,18 @@ export function Footer() {
   return (
     <footer
       style={{
-        background: "var(--color-ink)",
-        color: "var(--color-bone-deep)",
+        background: "var(--color-navy)",
+        color: "#DCE6FC",
+        ["--color-ink-4" as string]: "#B9C6E8",
         paddingTop: "72px",
         paddingBottom: "40px",
       }}
     >
       <div className="shell">
         <div
-          className="grid gap-10"
-          style={{
-            gridTemplateColumns: "1.4fr 1fr 1fr 1fr",
-          }}
+          className="grid gap-10 grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]"
         >
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <Link href="/" className="flex items-baseline">
               <span
                 style={{
@@ -123,7 +123,7 @@ export function Footer() {
           style={{
             marginTop: "52px",
             paddingTop: "24px",
-            borderTop: "1px solid rgba(246,242,233,0.14)",
+            borderTop: "1px solid rgba(255,255,255,0.16)",
             fontSize: "12px",
             color: "var(--color-ink-4)",
           }}

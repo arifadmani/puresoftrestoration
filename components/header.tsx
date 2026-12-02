@@ -6,9 +6,8 @@ import { Menu, X } from "lucide-react";
 import { site } from "@/lib/site";
 
 const nav = [
-  { href: "/#serve", label: "Who We Serve" },
+  { href: "/mitigation", label: "Mitigation Firms" },
   { href: "/#restore", label: "What We Restore" },
-  { href: "/#process", label: "Process" },
   { href: "/insurance-professionals", label: "For Adjusters" },
   { href: "/cat-emergency-response", label: "CAT Response" },
 ];
@@ -32,22 +31,27 @@ export function Header() {
           aria-label={`${site.name} — home`}
           className="shrink-0"
         >
-          <span
-            style={{
-              fontFamily: "var(--font-serif)",
-              fontSize: "23px",
-              letterSpacing: "-0.01em",
-              color: "var(--color-ink)",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Pure Soft Restoration
+          <span className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/pure-soft-mark.svg" alt="" width={62} height={35} style={{ height: "clamp(26px, 7vw, 35px)", width: "auto" }} />
+            <span
+              style={{
+                fontFamily: "var(--font-serif)",
+                fontSize: "clamp(18px, 4.6vw, 23px)",
+                fontWeight: 600,
+                letterSpacing: "-0.01em",
+                color: "var(--color-ox)",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Pure Soft Restoration
+            </span>
           </span>
         </Link>
 
         <nav
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-[30px]"
+          className="hidden lg:flex items-center gap-[26px] whitespace-nowrap"
         >
           {nav.map((item) => (
             <Link
@@ -67,11 +71,11 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-[22px]">
+        <div className="flex items-center gap-[14px] sm:gap-[22px]">
           {site.contact.responseLineTel ? (
             <a
               href={`tel:${site.contact.responseLineTel}`}
-              className="hidden lg:inline-block text-[13px] tracking-[0.02em] transition-colors"
+              className="hidden xl:inline-block whitespace-nowrap text-[13px] tracking-[0.02em] transition-colors"
               style={{ color: "var(--color-ink-2)" }}
               onMouseEnter={(e) => (e.currentTarget.style.color = "var(--color-ox)")}
               onMouseLeave={(e) => (e.currentTarget.style.color = "var(--color-ink-2)")}
@@ -79,9 +83,11 @@ export function Header() {
               {site.contact.responseLineLabel}
             </a>
           ) : null}
-          <Link href="/contact" className="btn btn--primary">
-            Contact <span className="arr">→</span>
-          </Link>
+          <span className="hidden sm:block">
+            <Link href="/contact" className="btn btn--primary">
+              Contact <span className="arr">→</span>
+            </Link>
+          </span>
           <button
             className="lg:hidden inline-flex h-9 w-9 items-center justify-center border"
             style={{
@@ -122,6 +128,14 @@ export function Header() {
               {item.label}
             </Link>
           ))}
+          <Link
+            href="/contact"
+            onClick={() => setOpen(false)}
+            className="py-2.5"
+            style={{ fontSize: "14px", fontWeight: 600, color: "var(--color-ox)" }}
+          >
+            Contact →
+          </Link>
         </nav>
       </div>
     </header>

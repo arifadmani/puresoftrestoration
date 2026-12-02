@@ -31,7 +31,7 @@ declare global {
 const TURNSTILE_SCRIPT_SRC =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
-function loadTurnstileScript(): Promise<TurnstileGlobal> {
+export function loadTurnstileScript(): Promise<TurnstileGlobal> {
   return new Promise((resolve, reject) => {
     if (typeof window === "undefined") return reject(new Error("ssr"));
     if (window.turnstile) return resolve(window.turnstile);
@@ -177,7 +177,7 @@ export function IntakeForm({
   const formStyle =
     tone === "ink"
       ? {
-          background: "#14110D",
+          background: "#102560",
           borderColor: "rgba(246,242,233,0.16)",
         }
       : undefined;

@@ -5,12 +5,12 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BONE = "#F6F2E9";
-const BONE_BRIGHT = "#FBF8F1";
-const INK = "#1A1813";
-const INK_3 = "#6A6356";
-const INK_4 = "#938B7B";
-const OX = "#7A2E2E";
+const BONE = "#FFFFFF";
+const BONE_BRIGHT = "#F7F9FD";
+const INK = "#141A2B";
+const INK_3 = "#5F6779";
+const INK_4 = "#7C859A";
+const OX = "#1F4FC4";
 
 export default function OpengraphImage() {
   return new ImageResponse(

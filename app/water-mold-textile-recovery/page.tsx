@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 import { serviceSchema } from "@/lib/schema";
 
 export const metadata = buildMetadata({
-  title: "Water & Mold Textile Recovery",
+  title: "Water & Mold Damaged Clothing and Textile Cleaning (DFW)",
   description:
     "Water, flood and mold textile recovery in North Texas. CAT-3 protocols, antimicrobial treatment, controlled-environment drying. Mold preempted before it forms.",
   path: "/water-mold-textile-recovery",
