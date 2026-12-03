@@ -976,3 +976,23 @@ html.js-ready .reveal.in {
 .form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--color-ink); box-shadow: 0 0 0 3px var(--color-sky); }
 ::selection { background: var(--color-apricot); color: var(--color-ink); }
 :focus-visible { outline: 3px solid var(--color-ox); outline-offset: 2px; border-radius: 10px; }
+
+/* "What we clean": three grouped cards instead of loose rainbow chips */
+.wclean { display: grid; grid-template-columns: 1.45fr 1fr 1fr; gap: 16px; margin-top: 20px; }
+.wclean__card { background: #fff; border: 1.5px solid var(--color-ink); border-radius: 22px; overflow: hidden; }
+.wclean__h { margin: 0; padding: 12px 20px; border-bottom: 1.5px solid var(--color-ink); font-family: var(--font-serif); font-variation-settings: "SOFT" 100, "WONK" 1; font-weight: 600; font-size: 19px; line-height: 1.2; color: var(--color-ink); }
+.wclean__h--sky { background: var(--color-sky); }
+.wclean__h--apricot { background: var(--color-apricot); }
+.wclean__h--mint { background: var(--color-mint); }
+.wclean__list { list-style: none; margin: 0; padding: 6px 20px 10px; display: grid; grid-template-columns: 1fr; }
+.wclean__list li { padding: 9px 0; border-bottom: 2px dotted var(--color-bone-rule); font-size: 15px; font-weight: 500; color: var(--color-ink-2); }
+.wclean__list li:last-child { border-bottom: 0; }
+.wclean__card:first-child .wclean__list { grid-template-columns: 1fr 1fr; column-gap: 18px; }
+.wclean__card:first-child .wclean__list li:nth-last-child(2) { border-bottom: 0; }
+@media (max-width: 900px) {
+  .wclean { grid-template-columns: 1fr; gap: 12px; }
+  .wclean__h { font-size: 17px; padding: 10px 16px; }
+  .wclean__list { padding: 4px 16px 8px; }
+  .wclean__list li { font-size: 14px; padding: 8px 0; }
+  .wclean__card:first-child .wclean__list { column-gap: 12px; }
+}

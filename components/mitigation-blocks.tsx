@@ -83,16 +83,26 @@ export function Steps() {
   );
 }
 
-export const WHAT_WE_CLEAN = [
-  "Garments & formalwear", "Wedding dresses", "Bedding & comforters", "Linens", "Drapes & curtains",
-  "Area rugs", "Shoes", "Handbags", "Leather & suede", "Hats", "Plush toys", "Pillows",
+export const CLEAN_GROUPS = [
+  { h: "Clothing & accessories", tone: "sky", items: ["Garments & formalwear", "Wedding dresses", "Leather & suede", "Shoes", "Handbags", "Hats"] },
+  { h: "Bedroom & bath", tone: "apricot", items: ["Bedding & comforters", "Pillows", "Linens"] },
+  { h: "Around the home", tone: "mint", items: ["Drapes & curtains", "Area rugs", "Plush toys"] },
 ];
+
+export const WHAT_WE_CLEAN = CLEAN_GROUPS.flatMap((g) => g.items);
 
 export function Chips() {
   return (
-    <ul className="mchips">
-      {WHAT_WE_CLEAN.map((c) => <li key={c}>{c}</li>)}
-    </ul>
+    <div className="wclean">
+      {CLEAN_GROUPS.map((g) => (
+        <div key={g.h} className="wclean__card">
+          <p className={`wclean__h wclean__h--${g.tone}`}>{g.h}</p>
+          <ul className="wclean__list">
+            {g.items.map((c) => <li key={c}>{c}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
   );
 }
 
