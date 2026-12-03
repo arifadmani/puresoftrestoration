@@ -178,7 +178,7 @@ export function IntakeForm({
   const formStyle =
     tone === "ink"
       ? {
-          background: "#102560",
+          background: "#242220",
           borderColor: "rgba(246,242,233,0.16)",
         }
       : undefined;

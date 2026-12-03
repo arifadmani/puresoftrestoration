@@ -17,12 +17,12 @@ export function Header() {
 
   return (
     <header
-      className="sticky top-0 z-50 border-b"
+      className="sticky top-0 z-50 border-b-[1.5px]"
       style={{
         background: "color-mix(in srgb, var(--color-bone) 86%, transparent)",
         backdropFilter: "saturate(140%) blur(8px)",
         WebkitBackdropFilter: "saturate(140%) blur(8px)",
-        borderColor: "var(--color-bone-rule)",
+        borderColor: "var(--color-ink)",
       }}
     >
       <div className="shell flex items-center justify-between gap-8 py-4">
@@ -37,7 +37,9 @@ export function Header() {
             <span
               style={{
                 fontFamily: "var(--font-serif)",
-                fontSize: "clamp(18px, 4.6vw, 23px)",
+                fontStyle: "italic",
+                fontVariationSettings: "\"SOFT\" 100, \"WONK\" 1",
+                fontSize: "clamp(19px, 4.8vw, 25px)",
                 fontWeight: 600,
                 letterSpacing: "-0.01em",
                 color: "var(--color-ox)",
@@ -89,9 +91,9 @@ export function Header() {
             </Link>
           </span>
           <button
-            className="lg:hidden inline-flex h-9 w-9 items-center justify-center border"
+            className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border-[1.5px]"
             style={{
-              borderColor: "var(--color-bone-rule)",
+              borderColor: "var(--color-ink)",
               color: "var(--color-ink)",
             }}
             aria-label="Toggle navigation"

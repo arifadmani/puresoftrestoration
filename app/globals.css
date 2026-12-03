@@ -2,22 +2,31 @@
 
 @theme {
   /* SURFACES — white canvas (matches 2026-12 flyer) */
-  --color-bone: #FFFFFF;
-  --color-bone-bright: #F7F9FD;
-  --color-bone-deep: #EEF3FD;
-  --color-bone-rule: #DDE3EE;
+  --color-bone: #FBF8F3;
+  --color-bone-bright: #FFFFFF;
+  --color-bone-deep: #F3EEE5;
+  --color-bone-rule: #E3DACD;
 
   /* INK — primary text & dark surfaces */
-  --color-ink: #141A2B;
-  --color-ink-2: #3A4255;
-  --color-ink-3: #5F6779;
-  --color-ink-4: #7C859A;
+  --color-ink: #141414;
+  --color-ink-2: #3A3631;
+  --color-ink-3: #6B645A;
+  --color-ink-4: #8A8276;
 
   /* ROYAL BLUE — brand accent (logo, flyer). Italics, links, CTAs, stat bars. */
   --color-ox: #1F4FC4;
   --color-navy: #16307A;
   --color-ox-hi: #3366E0;
   --color-ox-soft: #DCE6FC;
+
+  /* LossWatch sticker fills (ink text sits on these) */
+  --color-coral: #FF8A6B;
+  --color-apricot: #FFC56E;
+  --color-sky: #9AD4F5;
+  --color-lilac: #CDBDFF;
+  --color-mint: #B9E4C9;
+  --color-coral-deep: #D9472B;
+  --font-hand: var(--font-hand), "Comic Sans MS", cursive;
 
   /* Type families */
   --font-serif: var(--font-serif), "Iowan Old Style", Georgia, serif;
@@ -871,3 +880,99 @@ html.js-ready .reveal.in {
 .acard p { color: var(--color-ink-3); font-size: 15px; line-height: 1.55; margin-top: 10px; flex: 1; }
 .acard__cta { margin-top: 18px; color: var(--color-ox); font-weight: 600; font-size: 14px; }
 @media (max-width: 900px) { .acards { grid-template-columns: 1fr; } }
+
+
+/* ============================================================
+   LossWatch look (2026-12): paper + ink, soft Fraunces, ink-outlined
+   rounded cards with an offset shadow, pill buttons, sticker chips,
+   handwritten asides. Royal blue stays as the Pure Soft accent.
+   Unlayered, so it overrides everything above.
+   ============================================================ */
+.display, .serve__card h3, .rvr__big, .rcard__name, .proc__name, .cat__display,
+.contact__big, .contact__method .val, .mstats__big, .mgrid__item h3, .msteps h3,
+.mnotes h3, .acard h2, .lede {
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+}
+.display { font-weight: 500; letter-spacing: -0.02em; line-height: 1.04; }
+.display em { color: var(--color-ox); font-weight: 500; }
+.lede { font-family: var(--font-sans); font-size: clamp(18px, 1.8vw, 21px); color: var(--color-ink-2); }
+.eyebrow { color: var(--color-ink-3); font-weight: 700; letter-spacing: .14em; }
+.hand { font-family: var(--font-hand); letter-spacing: .01em; }
+
+/* pill buttons with the ink outline + offset shadow */
+.btn { border-radius: 999px; border: 1.5px solid var(--color-ink); font-weight: 700; font-size: 15px; padding: 13px 22px; transition: transform .15s ease, box-shadow .15s ease, background .15s ease; }
+.btn:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--color-ink); }
+.btn:active { transform: none; box-shadow: none; }
+.btn--primary, .btn--ox { background: var(--color-ox); color: #fff; border-color: var(--color-ink); }
+.btn--primary:hover, .btn--ox:hover { background: var(--color-ox); }
+.btn--ghost { background: #fff; color: var(--color-ink); }
+.btn--ghost:hover { background: #fff; color: var(--color-ink); }
+.band-dark .btn { box-shadow: none; }
+.band-dark .btn:hover { box-shadow: 3px 3px 0 var(--color-bone); }
+
+/* the white "label" card */
+.acard, .mform__card, .form, .mnotes > div, .seal, .serve, .trust, .rvr {
+  background: #fff;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 28px;
+  box-shadow: none;
+  overflow: hidden;
+}
+.acard { padding: 30px; transition: transform .18s ease, box-shadow .18s ease; }
+.acard:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--color-ink); }
+.acard h2 { font-weight: 600; }
+.acard__cta { color: var(--color-ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--color-ox); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.acards > .acard:nth-child(3n+1) { background: #fff; }
+.mform__card { padding: 34px; box-shadow: 6px 6px 0 var(--color-ink); }
+.form { padding: 36px; }
+.mnotes > div { padding: 26px 30px; }
+.seal { border-radius: 999px; padding: 10px 18px; }
+.serve { border-left: 1.5px solid var(--color-ink); }
+.serve__card:hover { background: var(--color-bone); }
+
+/* photos get the same rounded ink frame */
+.mhero__img, .mpack__img, .hero__media, .cat__media, .rcard .ph, .rcard .ph-img {
+  border-radius: 28px; border: 1.5px solid var(--color-ink); overflow: hidden;
+}
+.ph-img__accent, .ph::after { display: none; }
+
+/* stat strip: sticker-colored tiles instead of a blue bar */
+.mstats { background: transparent; color: var(--color-ink); gap: 14px; border-radius: 0; }
+.mstats__item { border: 1.5px solid var(--color-ink) !important; border-radius: 22px; padding: 22px; }
+.mstats__item:nth-child(4n+1) { background: var(--color-sky); }
+.mstats__item:nth-child(4n+2) { background: var(--color-apricot); }
+.mstats__item:nth-child(4n+3) { background: var(--color-mint); }
+.mstats__item:nth-child(4n+4) { background: var(--color-lilac); }
+.mstats__big { font-weight: 600; }
+.mstats__small { color: var(--color-ink-2); }
+@media (max-width: 760px) { .mstats { gap: 10px; } }
+
+/* numbered steps: ink-outlined sticker numbers */
+.msteps li { border-top: 2px dotted var(--color-bone-rule); }
+.msteps__n { background: var(--color-apricot); color: var(--color-ink); border: 1.5px solid var(--color-ink); transform: rotate(-4deg); }
+.msteps li:nth-child(2n) .msteps__n { background: var(--color-sky); transform: rotate(3deg); }
+.mgrid__n { color: var(--color-coral-deep); }
+
+/* chips = LossWatch stickers */
+.mchips li { border: 1.5px solid var(--color-ink); background: #fff; font-weight: 600; color: var(--color-ink); }
+.mchips li:nth-child(5n+1) { background: var(--color-sky); }
+.mchips li:nth-child(5n+2) { background: var(--color-apricot); transform: rotate(-1.5deg); }
+.mchips li:nth-child(5n+3) { background: var(--color-mint); }
+.mchips li:nth-child(5n+4) { background: var(--color-lilac); transform: rotate(1.5deg); }
+.mchips li:nth-child(5n+5) { background: var(--color-coral); }
+.mchips li a { color: var(--color-ink); text-decoration: underline; }
+.cat__county { border-radius: 999px; }
+.mpack__tag { border-radius: 999px; border: 1.5px solid var(--color-ink); background: var(--color-apricot); color: var(--color-ink); transform: rotate(-2deg); }
+
+/* dark bands: ink instead of navy, like LossWatch */
+.band-dark { background: var(--color-ink); --color-ink-4: #C9C1B4; --color-ox-hi: #9AD4F5; }
+.mcheck li::before { background: var(--color-sky); color: var(--color-ink); border: 1.5px solid #fff; }
+
+/* forms */
+.form-field label { color: var(--color-ink-2); letter-spacing: .12em; }
+.form-field input, .form-field select, .form-field textarea {
+  background: #fff; border: 1.5px solid var(--color-ink); border-radius: 16px;
+}
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { border-color: var(--color-ink); box-shadow: 0 0 0 3px var(--color-sky); }
+::selection { background: var(--color-apricot); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-ox); outline-offset: 2px; border-radius: 10px; }

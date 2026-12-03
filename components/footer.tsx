@@ -41,9 +41,9 @@ export function Footer() {
   return (
     <footer
       style={{
-        background: "var(--color-navy)",
-        color: "#DCE6FC",
-        ["--color-ink-4" as string]: "#B9C6E8",
+        background: "var(--color-ink)",
+        color: "#EAE2D5",
+        ["--color-ink-4" as string]: "#C9C1B4",
         paddingTop: "72px",
         paddingBottom: "40px",
       }}

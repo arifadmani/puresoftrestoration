@@ -1,16 +1,14 @@
-import { Newsreader, Hanken_Grotesk } from "next/font/google";
+import { Caveat, Figtree, Fraunces } from "next/font/google";
 
-export const serifDisplay = Newsreader({
+// Same type system as LossWatch: soft Fraunces headlines, Figtree body, Caveat handwritten asides.
+export const serifDisplay = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  axes: ["SOFT", "WONK", "opsz"],
   style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
 });
 
-export const sans = Hanken_Grotesk({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
+export const sans = Figtree({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+
+export const hand = Caveat({ subsets: ["latin"], variable: "--font-hand", display: "swap" });

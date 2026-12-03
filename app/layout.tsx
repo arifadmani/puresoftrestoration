@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { sans, serifDisplay } from "@/app/fonts";
+import { hand, sans, serifDisplay } from "@/app/fonts";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Reveal } from "@/components/reveal";
@@ -19,7 +19,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${serifDisplay.variable} h-full antialiased`}
+      className={`${sans.variable} ${serifDisplay.variable} ${hand.variable} h-full antialiased`}
     >
       <head>
         <script

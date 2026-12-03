@@ -51,6 +51,9 @@ export default function HomePage() {
               <Link className="btn btn--ox" href="/mitigation">For mitigation firms <span className="arr">→</span></Link>
               <Link className="btn btn--ghost" href="/insurance-professionals">For adjusters</Link>
             </div>
+            <p className="hand" style={{ marginTop: "18px", fontSize: "22px", color: "var(--color-coral-deep)", transform: "rotate(-2deg)", display: "inline-block" }}>
+              textiles only, so we never compete for your job
+            </p>
           </div>
           <div className="mhero__img">
             <Image src="/img/pack-out-hero.jpg" alt="Restored garments on a rack" fill priority sizes="(max-width: 900px) 100vw, 45vw" style={{ objectFit: "cover" }} />
